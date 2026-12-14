@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Login | StudentHub</title><link rel="stylesheet" href="/css/style.css">
+</head><body class="login-page">
+<div class="login-card">
+  <div class="login-logo">🎓</div><p class="eyebrow">STUDENT MANAGEMENT SYSTEM</p>
+  <h1>Admin Login</h1><p class="muted">Sign in to manage students and view the dashboard.</p>
+  <div th:if="${param.logout}" class="alert success">You have been logged out.</div>
+  <div th:if="${error}" class="alert error" th:text="${error}"></div>
+  <form method="post" action="/admin/login" class="login-form">
+    <label>Username<input name="username" required autocomplete="username" placeholder="Admin username"></label>
+    <label>Password<input type="password" name="password" required autocomplete="current-password" placeholder="Admin password"></label>
+    <button class="btn full-btn" type="submit">Login to Admin Panel</button>
+  </form>
+  <p class="login-hint">Demo credentials: <b>admin</b> / <b>admin123</b></p>
+</div></body></html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Management | Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">🎓 StudentHub</div>
+      <nav>
+        <a class="active" href="/">Dashboard</a><a href="/students">Students</a
+        ><a href="/students/new">+ Add Student</a>
+      </nav>
+    </header>
+    <main class="container">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">STUDENT MANAGEMENT SYSTEM</p>
+          <h1>Manage your students easily.</h1>
+          <p></p>
+        </div>
+        <a class="btn" href="/students/new">Add New Student</a>
+      </section>
+      <section class="stats">
+        <div class="card stat">
+          <span>Total Students</span
+          ><strong th:text="${studentCount}">0</strong>
+        </div>
+        <div class="card stat">
+          <span>Application</span><strong>Spring Boot</strong>
+        </div>
+        <div class="card stat">
+          <span>Database</span><strong>H2 / JPA</strong>
+        </div>
+      </section>
+      <section class="card">
+        <div class="section-head">
+          <h2>Recent Students</h2>
+          <a href="/students">View All →</a>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Course</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="s : ${students}">
+              <td th:text="${s.id}"></td>
+              <td th:text="${s.name}"></td>
+              <td th:text="${s.email}"></td>
+              <td th:text="${s.course}"></td>
+              <td class="actions">
+                <a th:href="@{/students/view/{id}(id=${s.id})}">View</a
+                ><a th:href="@{/students/edit/{id}(id=${s.id})}">Edit</a
+                ><a
+                  class="danger"
+                  th:href="@{/students/delete/{id}(id=${s.id})}"
+                  onclick="return confirm('Delete this student?');"
+                  >Delete</a
+                >
+              </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(students)}">
+              <td colspan="5" class="empty">
+                No students yet. Add your first student.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>

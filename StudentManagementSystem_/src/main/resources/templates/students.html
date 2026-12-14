@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Students</title><link rel="stylesheet" href="/css/style.css"></head>
+<body><header class="topbar"><div class="brand">🎓 StudentHub</div><nav><a href="/">Dashboard</a><a class="active" href="/students">Students</a><a href="/students/new">+ Add Student</a></nav></header>
+<main class="container"><div class="section-head page-title"><div><p class="eyebrow">DIRECTORY</p><h1>All Students</h1></div><a class="btn" href="/students/new">+ Add Student</a></div>
+<form class="search" method="get" action="/students"><input name="keyword" th:value="${keyword}" placeholder="Search by name, email or course..."><button>Search</button><a href="/students">Clear</a></form>
+<div class="card"><div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Course</th><th>Age</th><th>Phone</th><th>Actions</th></tr></thead>
+<tbody><tr th:each="s : ${students}"><td th:text="${s.id}"></td><td th:text="${s.name}"></td><td th:text="${s.email}"></td><td th:text="${s.course}"></td><td th:text="${s.age}"></td><td th:text="${s.phone}"></td>
+<td class="actions"><a th:href="@{/students/view/{id}(id=${s.id})}">View</a><a th:href="@{/students/edit/{id}(id=${s.id})}">Edit</a><a class="danger" th:href="@{/students/delete/{id}(id=${s.id})}" onclick="return confirm('Delete this student?')">Delete</a></td></tr>
+<tr th:if="${#lists.isEmpty(students)}"><td colspan="7" class="empty">No matching students found.</td></tr></tbody></table></div></div></main></body></html>

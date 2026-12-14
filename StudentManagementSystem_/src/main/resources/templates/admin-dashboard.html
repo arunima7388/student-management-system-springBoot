@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Dashboard | StudentHub</title><link rel="stylesheet" href="/css/style.css">
+</head><body>
+<header class="topbar"><a class="brand" href="/admin">StudentHub <span class="admin-badge">ADMIN</span></a>
+<nav><a class="active" href="/admin">Dashboard</a><a href="/admin/students">Students</a><a class="nav-add" href="/admin/students/new">+ Add Student</a><a class="logout" href="/admin/logout">Logout</a></nav></header>
+<main class="container">
+<section class="hero"><div><p class="eyebrow">ADMIN CONTROL CENTER</p><h1>Welcome back, Admin.</h1><p>Manage student records, update profiles and keep your directory organized from one place.</p></div><a class="btn" href="/admin/students/new">+ Add Student</a></section>
+<section class="stats four">
+<div class="card stat"><span>Total Students</span><strong th:text="${studentCount}">0</strong></div>
+<div class="card stat"><span>Active</span><strong th:text="${activeCount}">0</strong></div>
+<div class="card stat"><span>Inactive</span><strong th:text="${inactiveCount}">0</strong></div>
+<div class="card stat"><span>Graduated</span><strong th:text="${graduatedCount}">0</strong></div>
+</section>
+<section class="quick-grid">
+<a class="quick card" href="/admin/students"><span class="quick-icon">👥</span><div><b>Manage Students</b><small>Search, edit, view and delete</small></div><span>→</span></a>
+<a class="quick card" href="/admin/students/new"><span class="quick-icon">➕</span><div><b>Add New Student</b><small>Create a complete student profile</small></div><span>→</span></a>
+</section>
+<section class="card"><div class="section-head"><div><p class="eyebrow">LATEST RECORDS</p><h2>Recently Joined</h2></div><a href="/admin/students">View All →</a></div>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Course</th><th>Joining Date</th><th>Status</th><th>Action</th></tr></thead>
+<tbody><tr th:each="s : ${recentStudents}"><td><b th:text="${s.name}"></b><br><small class="muted" th:text="${s.email}"></small></td><td th:text="${s.course}"></td><td th:text="${s.joiningDate}"></td><td><span class="status" th:classappend="${#strings.toLowerCase(s.status)}" th:text="${s.status}"></span></td><td><a class="action-link" th:href="@{/admin/students/view/{id}(id=${s.id})}">View</a></td></tr>
+<tr th:if="${#lists.isEmpty(recentStudents)}"><td colspan="5" class="empty">No students yet. Add your first student.</td></tr></tbody></table></div></section>
+</main></body></html>

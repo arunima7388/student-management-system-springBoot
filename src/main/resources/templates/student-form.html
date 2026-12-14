@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title th:text="${pageTitle}">Add Student</title><link rel="stylesheet" href="/css/style.css"></head>
+<body><header class="topbar"><a class="brand" href="/admin">StudentHub <span class="admin-badge">ADMIN</span></a><nav><a href="/admin">Dashboard</a><a href="/admin/students">Students</a><a class="logout" href="/admin/logout">Logout</a></nav></header>
+<main class="container form-container"><div class="page-title"><p class="eyebrow">STUDENT PROFILE</p><h1 th:text="${pageTitle}">Add Student</h1><p class="muted">Enter accurate information. Joining date and status help the admin track student records.</p></div>
+<form class="card form-grid" th:action="@{/admin/students/save}" th:object="${student}" method="post"><input type="hidden" th:field="*{id}">
+<div class="field"><label>Full Name *</label><input type="text" th:field="*{name}" placeholder="Enter full name" autofocus><small th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></small></div>
+<div class="field"><label>Email *</label><input type="email" th:field="*{email}" placeholder="student@example.com"><small th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></small></div>
+<div class="field"><label>Course *</label><input type="text" th:field="*{course}" placeholder="B.Tech CSE"><small th:if="${#fields.hasErrors('course')}" th:errors="*{course}"></small></div>
+<div class="field"><label>Age *</label><input type="number" min="15" max="100" th:field="*{age}" placeholder="20"><small th:if="${#fields.hasErrors('age')}" th:errors="*{age}"></small></div>
+<div class="field"><label>Phone</label><input type="tel" th:field="*{phone}" placeholder="+91 XXXXX XXXXX"></div>
+<div class="field"><label>Gender</label><select th:field="*{gender}"><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option></select></div>
+<div class="field"><label>Joining Date *</label><input type="date" th:field="*{joiningDate}"><small th:if="${#fields.hasErrors('joiningDate')}" th:errors="*{joiningDate}"></small></div>
+<div class="field"><label>Status *</label><select th:field="*{status}"><option value="ACTIVE">Active</option><option value="INACTIVE">Inactive</option><option value="GRADUATED">Graduated</option></select></div>
+<div class="field full"><label>Address</label><textarea th:field="*{address}" rows="3" placeholder="Enter address"></textarea></div>
+<div class="form-actions full"><a class="btn secondary" href="/admin/students">Cancel</a><button class="btn" type="submit">Save Student</button></div></form></main></body></html>
